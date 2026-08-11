@@ -1,6 +1,12 @@
 stages:
   - test
 
+  - name: Setup Node.js
+    uses: actions/setup-node@v4
+    with:
+    node-version: 24
+
+
 api_tests:
   stage: test
   image: python:3.11
