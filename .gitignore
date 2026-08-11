@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Test reports
+report.html
+assets/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
