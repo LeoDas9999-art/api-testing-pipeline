@@ -1,0 +1,22 @@
+stages:
+  - test
+
+api_tests:
+  stage: test
+  image: python:3.11
+  before_script:
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt
+    - pip install allure-pytest
+  script:
+    # Run pytest with Allure + JUnit + HTML outputs
+    - pytest -v --alluredir=allure-results --junitxml=report.xml --html=report.html --self-contained-html
+    # Generate Allure HTML report
+    - allure generate allure-results -o allure-report --clean
+  artifacts:
+    paths:
+      - report.html
+      - report.xml
+      - allure-report
+    when: always
+    expire_in: 14 days
