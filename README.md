@@ -33,6 +33,7 @@ The suite targets `https://jsonplaceholder.typicode.com`, a free fake REST API c
 | `test_put_patch_requests.py` | PUT / PATCH | Full vs. partial resource updates |
 | `test_delete_requests.py` | DELETE | Deletion status codes and response body |
 
+#1
 ## Prerequisites
 
 - Python 3.9 or later
