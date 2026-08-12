@@ -1,9 +1,3 @@
-"""
-Shared pytest fixtures for the API test suite.
-
-Keeping fixtures here means every test file can reuse the same base URL,
-session object, and sample payloads without repeating setup code.
-"""
 import requests
 import pytest
 
