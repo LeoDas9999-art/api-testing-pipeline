@@ -1,12 +1,10 @@
 name: API Test Suite
 
-# Trigger the workflow on every push and every pull request
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
-  # Allows manually triggering the workflow from the Actions tab
   workflow_dispatch:
 
 jobs:
@@ -33,13 +31,24 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # Run pytest with both HTML + Allure
       - name: Run pytest
-        run: pytest
+        run: pytest --html=report.html --self-contained-html --alluredir=allure-results
 
+      # Upload HTML report
       - name: Upload HTML test report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: pytest-html-report
           path: report.html
+          retention-days: 14
+
+      # Upload Allure results
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-results
+          path: allure-results
           retention-days: 14
